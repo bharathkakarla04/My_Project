@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Winsupply EDI — 997 Reconciliation Platform</title>
+  <link rel="stylesheet" href="styles.css" />
+
+</head>
+<body>
+<div class="app">
+
+  <!-- ── TOP BAR ─────────────────────────────────────────────────────── -->
+  <header class="top-bar">
+    <div class="logo">
+      <img
+        src="https://pimmedia.winsupplyinc.com/pim/LC-LOGOS/winsupply.svg"
+        alt="WIN Logo"
+        style="width:70px;height:34px;border-radius:9px;object-fit:contain;"
+      />
+      <div>
+        <div class="logo-name">WIN EDI-997</div>
+        <div class="logo-desc">997 Reconciliation &amp; Visibility Platform</div>
+      </div>
+    </div>
+    <div class="top-right">
+      <span class="live-badge">● Live</span>
+      <span class="top-meta">Trading Partner: All Partners &nbsp;·&nbsp; 2026-03-25</span>
+    </div>
+  </header>
+
+  <!-- ── NAV ─────────────────────────────────────────────────────────── -->
+  <nav class="tab-nav">
+    <div class="tab">Dashboard</div>
+  </nav>
+
+  <!-- ── MAIN ────────────────────────────────────────────────────────── -->
+  <main class="main">
+    <section id="view-dashboard">
+
+      <!-- Metric Cards -->
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-label">Total POs Sent</div>
+          <div class="metric-value">47</div>
+          <div class="metric-sub">Today, 2026-03-27</div>
+        </div>
+        <div class="metric green">
+          <div class="metric-label">Accepted (997)</div>
+          <div class="metric-value">41</div>
+          <div class="metric-sub">87% acknowledgment rate</div>
+        </div>
+        <div class="metric red">
+          <div class="metric-label">Rejected</div>
+          <div class="metric-value">3</div>
+          <div class="metric-sub">AK901 = R</div>
+        </div>
+        <div class="metric amber">
+          <div class="metric-label">Pending / Overdue</div>
+          <div class="metric-value">3</div>
+          <div class="metric-sub">&gt; 2h without 997</div>
+        </div>
+      </div>
+
+      <!-- Table Header -->
+      <div class="section-header">
+        <div style="display:flex;align-items:center;gap:20px;">
+          <span class="section-title">Transaction Ledger</span>
+          <div class="filter-group">
+            <button class="filter-btn active" onclick="filterTable('ALL', this)">All</button>
+            <button class="filter-btn" onclick="filterTable('ACCEPTED', this)">Accepted</button>
+            <button class="filter-btn" onclick="filterTable('REJECTED', this)">Rejected</button>
+            <button class="filter-btn" onclick="filterTable('PENDING', this)">Pending</button>
+          </div>
+        </div>
+        <div>
+          <input
+            type="text"
+            id="po-search"
+            placeholder="Search PO Number..."
+            onkeyup="handleSearch(event)"
+          />
+        </div>
+      </div>
+
+      <!-- Ledger Table -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Status</th>
+              <th>Partner</th>
+              <th>PO Number</th>
+              <th>Sent At</th>
+              <th>997 Received</th>
+            </tr>
+          </thead>
+          <tbody id="ledger-body"></tbody>
+        </table>
+      </div>
+
+      <!-- Detail Panel -->
+      <div class="detail-panel" id="detail-panel">
+        <div class="detail-tab-row">
+          <div class="dtab active" onclick="switchDetailTab('summary', this)">Summary</div>
+          <div class="dtab" onclick="switchDetailTab('raw997', this)">Raw 997</div>
+          <div class="dtab" onclick="switchDetailTab('errors', this)">Error Detail</div>
+        </div>
+        <div class="detail-body" id="detail-body"></div>
+      </div>
+
+    </section>
+  </main>
+
+</div>
+
+<!-- Scripts: load order matters — data first, then UI helpers, then app init -->
+<script src="data.js"></script>
+<script src="ui.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
